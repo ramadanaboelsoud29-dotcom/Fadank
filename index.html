@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فدانك - طبيب النبات الذكي</title>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.8/dist/tf-tflite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.9/dist/tf-tflite.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#0B120D;color:#fff;padding:16px}
@@ -88,7 +88,9 @@ const DB = {
 "default":{ar:"تم التشخيص",cause:"مرض فطري / بكتيري يصيب الأوراق ويضعف النبات.",treat:"إزالة الأجزاء المصابة، رش مبيد مناسب، وتحسين التهوية والري.",prev:"فحص دوري، ري في الصباح، وتسميد متوازن."}
 };
 async function loadModel(){
+  document.getElementById('hint').innerHTML = "⏳ جارٍ تحميل الموديل... استنى 10 ثواني";
   try{
+    tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.9/dist/');
     model = await tflite.loadTFLiteModel('fadanak_model.tflite');
     document.getElementById('hint').innerHTML = "✅ الموديل جاهز، صوّر الآن";
   }catch(e){
