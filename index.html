@@ -43,7 +43,7 @@ body{background:#0B120D;color:#fff;padding:16px}
 
 <div class="camera-box">
 <img id="preview">
-<p id="hint" style="color:#9CA3AF;font-size:14px;line-height:1.6">⏳ جارٍ تحميل الموديل...<br>استنى 10 ثواني، متصورش دلوقتي</p>
+<p id="hint" style="color:#9CA3AF;font-size:14px;line-height:1.6">⏳ جارٍ تحميل الموديل...<br>استنى 15 ثانية، متصورش دلوقتي</p>
 <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden-input">
 <input type="file" id="fileInput" accept="image/*" class="hidden-input">
 <label for="camInput" class="file-label" style="background:#A3E635;color:#0B120D">📷 صوّر الآن بالكاميرا</label>
@@ -88,14 +88,19 @@ const DB = {
 "default":{ar:"تم التشخيص",cause:"مرض فطري / بكتيري يصيب الأوراق ويضعف النبات.",treat:"إزالة الأجزاء المصابة، رش مبيد مناسب، وتحسين التهوية والري.",prev:"فحص دوري، ري في الصباح، وتسميد متوازن."}
 };
 async function loadModel(){
-  document.getElementById('hint').innerHTML = "⏳ جارٍ تحميل الموديل... استنى 10 ثواني";
+  document.getElementById('hint').innerHTML = "⏳ جارٍ تحميل الموديل... استنى 15 ثانية";
   try{
     tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.9/dist/');
-    model = await tflite.loadTFLiteModel('fadanak_model.tflite');
+    model = await tflite.loadTFLiteModel('https://raw.githubusercontent.com/ramadan-dotcom/fadanak/main/fadanak_model.tflite');
     document.getElementById('hint').innerHTML = "✅ الموديل جاهز، صوّر الآن";
   }catch(e){
-    document.getElementById('hint').innerHTML = "⚠️ مشكلة في تحميل الموديل، اعمل Refresh للصفحة";
-    console.log(e);
+    try{
+      model = await tflite.loadTFLiteModel('fadanak_model.tflite');
+      document.getElementById('hint').innerHTML = "✅ الموديل جاهز، صوّر الآن";
+    }catch(e2){
+      document.getElementById('hint').innerHTML = "⚠️ مشكلة في تحميل الموديل، اعمل Refresh للصفحة";
+      console.log(e, e2);
+    }
   }
 }
 loadModel();
